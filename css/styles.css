@@ -1,0 +1,187 @@
+/* ==========================================================================
+   INVESTIGACIÓN: ¿Qué es HSL y por qué usarlo?
+   
+   1. ¿Qué significa cada valor en hsl()?
+      - H (Hue): El color en sí, representado en grados de 0 a 360
+        (0=rojo, 120=verde, 240=azul)
+      - S (Saturation): Qué tan intenso es el color, de 0% (gris) a 100% (color puro)
+      - L (Lightness): Qué tan claro u oscuro, de 0% (negro) a 100% (blanco)
+   
+   2. ¿Por qué HSL es más útil que HEX o RGB?
+      - Podés crear variaciones de un color cambiando solo la Lightness,
+        sin tocar Hue ni Saturation. Ideal para botones hover, sombras, etc.
+      - Es mucho más intuitivo: sabés qué color estás creando sin necesidad
+        de memorizar códigos HEX como #667eea
+   
+   3. Ejemplo práctico:
+      - Para crear un botón con estado hover más oscuro, solo bajás el L:
+        normal: hsl(220, 80%, 50%) → hover: hsl(220, 80%, 40%)
+   ========================================================================== */
+
+/* ==========================================================================
+   Variables CSS con HSL
+   ========================================================================== */
+:root {
+  /* Color primario y variaciones — mismo Hue (220), solo cambia Lightness */
+  --color-primario: hsl(220, 80%, 50%);
+  --color-primario-claro: hsl(220, 80%, 70%);
+  --color-primario-oscuro: hsl(220, 80%, 30%);
+
+  /* Colores de texto y fondo */
+  --color-texto: hsl(220, 10%, 20%);
+  --color-texto-suave: hsl(220, 10%, 50%);
+  --color-fondo: hsl(220, 20%, 96%);
+  --color-blanco: hsl(0, 0%, 100%);
+  --color-borde: hsl(220, 10%, 85%);
+
+  /* Espaciado */
+  --espaciado-sm: 0.5rem;
+  --espaciado-md: 1rem;
+  --espaciado-lg: 2rem;
+  --espaciado-xl: 4rem;
+}
+
+/* ==========================================================================
+   Reset y configuración base
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.header {
+  background-color: var(--color-primario);
+  padding: var(--espaciado-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-contenido {
+  max-width: 75rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.titulo-principal {
+  font-size: 2.5rem;
+  margin-bottom: var(--espaciado-sm);
+  color: var(--color-blanco);
+}
+
+.descripcion {
+  font-size: 1.125rem;
+  color: var(--color-primario-claro);
+}
+
+/* ==========================================================================
+   Layout principal
+   ========================================================================== */
+.contenedor {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: var(--espaciado-lg);
+}
+
+/* ==========================================================================
+   Galería — CSS Grid
+   ========================================================================== */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaciado-lg);
+}
+
+/* ==========================================================================
+   Tarjetas de fotos
+   ========================================================================== */
+.foto-tarjeta {
+  background-color: var(--color-blanco);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.foto-tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.foto-tarjeta img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-info {
+  padding: var(--espaciado-md);
+}
+
+.foto-titulo {
+  font-size: 1.125rem;
+  margin-bottom: var(--espaciado-sm);
+  color: var(--color-texto);
+}
+
+.foto-descripcion {
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  background-color: var(--color-primario-oscuro);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: var(--espaciado-lg);
+  margin-top: var(--espaciado-xl);
+}
+
+/* ==========================================================================
+   Media Queries — Responsive
+   ========================================================================== */
+
+/* Tablets — 2 columnas */
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .titulo-principal {
+    font-size: 2rem;
+  }
+}
+
+/* Móviles — 1 columna */
+@media (max-width: 480px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-principal {
+    font-size: 1.5rem;
+  }
+
+  .contenedor {
+    padding: var(--espaciado-md);
+  }
+}
